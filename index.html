@@ -920,7 +920,7 @@ function pinta(){
     try{localStorage.setItem(K,JSON.stringify(sel))}catch(e){}pinta()})});
 }
 document.getElementById("t8Juez").addEventListener("click",function(){sel=JF.slice();mis={};try{localStorage.removeItem(K2)}catch(e){}try{localStorage.setItem(K,JSON.stringify(sel))}catch(e){}pinta()});
-document.getElementById("t8Txt").addEventListener("click",function(){var T=cols.map(function(c){return c+"1"}).join("\n")+"\n";try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([T],{type:"text/plain"}));a.download="Torreon_J27_8T4D_66col.txt";a.click()}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(T)}catch(e){}document.getElementById("t8Out").textContent="✅ TXT descargado (y copiado)."});
+document.getElementById("t8Txt").addEventListener("click",function(){var T=cols.map(function(c){return c+"1"}).join("\n")+"\n";var o=document.getElementById("t8Out");try{navigator.clipboard&&navigator.clipboard.writeText(T)}catch(e){}(async function(){var ok=false,blob=new Blob([T],{type:"text/plain;charset=utf-8"});try{if(window.claude&&claude.use){var dl=await claude.use("downloads");if(dl){await dl.save({filename:"Torreon_J27_8T4D_66col.txt",data:blob});ok=true}}}catch(e){if(e&&e.code==="declined"){o.textContent="Descarga cancelada. Las columnas están copiadas: pégalas donde quieras.";return}}if(!ok){try{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Torreon_J27_8T4D_66col.txt";document.body.appendChild(a);a.click();a.remove();ok=true}catch(e){}}o.textContent=ok?"✅ TXT guardado (y copiado).":"No se pudo descargar; las columnas están copiadas: pégalas donde quieras."})()});
 try{pinta()}catch(e){}
 })();</script>
 </div>
