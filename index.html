@@ -878,23 +878,23 @@ button.bar .num .bst{color:#C9A227;font-weight:700}
   <div style="font-size:13px;margin-bottom:6px"><b>8T+4D · 66 columnas del Juez</b> (norma fija desde la J26). Con los % finales del Juez: <b>2 fijos</b>, y de los otros 12, los 8 con el favorito más bajo van de triple y los 4 siguientes de doble. Se juegan las <b>66 columnas más probables</b> de las 104.976 (producto de los % del Juez). 66 × 0,75 € = <b>49,50 €</b>. Pleno al 15: 2-1.</div>
   <p style="margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(21,101,232,.25)"><b>⚖️ Fijos del Juez:</b> 4 Barcelona – Celta (1): ✅ pasa el filtro de fijos muy seguros · 11 Ceuta – Albacete (2): ⚠️ no pasa el filtro (favorito 62 % (< 65 %); solo 6 de 8 boletos lo ponen fijo; Fiscal de la X 5/10).</p>
   <p id="t8Mios" style="margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(46,125,91,.85);color:#fff;font-weight:700"></p>
-  <p class="note" style="margin:4px 0">Marca en la columna <b>«Mi fijo»</b> (elegidos por mí) los 2 partidos que quieras de fijo (al marcar un 3.º se quita el primero). Las 66 columnas se rehacen solas. «⚖️ Juez» = fijo que pone el Juez.</p>
-  <div class="codWrap"><table class="codT" id="t8Tab"></table></div>
+  <p class="note" style="margin:4px 0">Marca en la columna <b>«Mi fijo»</b> (elegidos por mí) los 2 partidos que quieras de fijo (al marcar un 3.º se quita el primero). En «Signos» puedes elegir el signo de cada fijo (1, X o 2) y de cada doble (12, 1X o X2); ✋ = elegido por ti. Las 66 columnas se rehacen solas. «⚖️ Juez» = fijo que pone el Juez.</p>
+  <style>#t8Tab{font-size:11px;width:100%;min-width:0!important}#t8Tab td:nth-child(2){white-space:normal!important;max-width:95px}#t8Tab td,#t8Tab th{padding:4px 3px;white-space:normal}#t8Tab select{font-size:12px!important;padding:2px!important}</style><div class="codWrap"><table class="codT" id="t8Tab"></table></div>
   <p class="note" id="t8P"></p>
-  <button class="redBtn" id="t8Juez" type="button">⚖️ Volver a los fijos del Juez</button>
+  <button class="redBtn" id="t8Juez" type="button">⚖️ Volver a los fijos y signos del Juez</button>
   <details><summary style="cursor:pointer;font-weight:700">Ver las 66 columnas</summary><pre id="t8Cols" style="white-space:pre-wrap;font-size:12px;line-height:1.35"></pre></details>
   <button class="redBtn" id="t8Txt" type="button">📄 TXT de las 66 columnas<small>15 signos por columna, el 15.º «1»</small></button><div id="t8Out" style="margin-top:6px"></div>
   <div hidden style="display:none!important"><button id="stGo" type="button"></button><div id="stBox"></div></div>
   <script>(function(){
 var F=[[44, 23, 33], [51, 24, 25], [50, 20, 30], [76, 14, 10], [47, 26, 27], [25, 22, 54], [25, 26, 49], [45, 26, 29], [36, 25, 39], [47, 25, 28], [18, 20, 62], [39, 23, 38], [32, 28, 40], [26, 24, 51]],MN=[["Racing S.", "Deportivo"], ["Rayo", "Levante"], ["Villarreal", "R. Sociedad"], ["Barcelona", "Celta"], ["Osasuna", "Elche"], ["Athletic", "R. Madrid"], ["Getafe", "Valencia"], ["At. Madrid", "Betis"], ["Burgos", "Cádiz"], ["Castellón", "Almería"], ["Ceuta", "Albacete"], ["Córdoba", "Las Palmas"], ["Sabadell", "Eibar"], ["Sporting", "Granada"]],JF=[3, 10],S=["1","X","2"],K="torreon-j27-8t4d-fijos",sel;
 try{sel=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
-if(!Array.isArray(sel)||sel.length!==2)sel=JF.slice();
+if(!Array.isArray(sel)||sel.length!==2)sel=JF.slice();var K2="torreon-j27-8t4d-signos",mis={};try{mis=JSON.parse(localStorage.getItem(K2)||"{}")||{}}catch(e){}
 var fav=function(i){return [0,1,2].sort(function(a,b){return F[i][b]-F[i][a]})[0]};
 var cols=[],rep=[];
 function calc(){
   var o=[...Array(14).keys()].filter(function(i){return sel.indexOf(i)<0}).sort(function(a,b){return Math.max.apply(0,F[a])-Math.max.apply(0,F[b])});
   var tri=o.slice(0,8),dob=o.slice(8,12);rep=[];
-  for(var i=0;i<14;i++){ if(tri.indexOf(i)>=0)rep[i]=[0,1,2]; else if(dob.indexOf(i)>=0)rep[i]=[0,1,2].sort(function(a,b){return F[i][b]-F[i][a]}).slice(0,2).sort(); else rep[i]=[fav(i)]; }
+  for(var i=0;i<14;i++){ var m=mis[i]; if(tri.indexOf(i)>=0)rep[i]=[0,1,2]; else if(dob.indexOf(i)>=0)rep[i]=(m&&m.length===2)?m.split("").map(function(c){return S.indexOf(c)}):[0,1,2].sort(function(a,b){return F[i][b]-F[i][a]}).slice(0,2).sort(); else rep[i]=(m&&m.length===1)?[S.indexOf(m)]:[fav(i)]; }
   var L=rep.map(function(r,i){return r.map(function(k){return [k,Math.log(F[i][k]/100)]})});
   var all=[[[],0]];
   for(var i=0;i<14;i++){var nx=[];for(var a=0;a<all.length;a++)for(var b=0;b<L[i].length;b++)nx.push([all[a][0].concat(L[i][b][0]),all[a][1]+L[i][b][1]]);
@@ -903,20 +903,23 @@ function calc(){
   var ps=all.reduce(function(a,c){return a+Math.exp(c[1])},0);
   return {tri:tri,dob:dob,ps:ps};
 }
+function selSig(i,t){var v=rep[i].map(function(k){return S[k]}).join("");if(t==="Triple")return "<b>1X2</b>";
+  var op=t==="Fijo"?["1","X","2"]:["12","1X","X2"];return '<select data-s="'+i+'" style="font:inherit;font-weight:800;padding:3px 4px;border-radius:8px">'+op.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join("")+'</select>'+(mis[i]&&mis[i].length===v.length?' <small>✋</small>':'')}
 function pinta(){
-  var r=calc(),h='<tr><th>#</th><th>Partido</th><th>Signos</th><th>Tipo</th><th>Juez</th><th>Mi fijo</th></tr>';
+  var r=calc(),h='<tr><th>#</th><th>Partido</th><th>Signos</th><th>Juez</th><th>Mi fijo</th></tr>';
   for(var i=0;i<14;i++){var t=sel.indexOf(i)>=0?"Fijo":r.tri.indexOf(i)>=0?"Triple":"Doble";
-    h+='<tr style="'+(sel.indexOf(i)>=0?'background:rgba(46,125,91,.35)':'')+'"><td>'+(i+1)+'</td><td>'+MN[i][0]+' – '+MN[i][1]+'</td><td><b>'+rep[i].map(function(k){return S[k]}).join("")+'</b></td><td>'+t+(JF.indexOf(i)>=0?' <small>⚖️ Juez</small>':'')+'</td><td>'+F[i].join("/")+'</td><td style="text-align:center"><input type="checkbox" data-f="'+i+'" '+(sel.indexOf(i)>=0?'checked':'')+' style="width:22px;height:22px"></td></tr>'}
+    h+='<tr style="'+(sel.indexOf(i)>=0?'background:rgba(46,125,91,.35)':'')+'"><td>'+(i+1)+'</td><td>'+MN[i][0]+' – '+MN[i][1]+'</td><td>'+selSig(i,t)+'<br><small style="opacity:.8">'+t+(JF.indexOf(i)>=0?' ⚖️':'')+'</small></td><td style="font-size:11px">'+F[i].join("/")+'</td><td style="text-align:center"><input type="checkbox" data-f="'+i+'" '+(sel.indexOf(i)>=0?'checked':'')+' style="width:22px;height:22px"></td></tr>'}
   document.getElementById("t8Tab").innerHTML=h;
-  var igual=sel.slice().sort().join()===JF.slice().sort().join();
-  document.getElementById("t8Mios").textContent=(igual?"⚖️ Juegas los fijos del Juez: ":"✋ Fijos elegidos por mí: ")+sel.slice().sort(function(a,b){return a-b}).map(function(i){return (i+1)+" "+MN[i][0]+" – "+MN[i][1]+" ("+S[fav(i)]+")"}).join(" y ");
+  var igual=sel.slice().sort().join()===JF.slice().sort().join()&&!Object.keys(mis).length;
+  document.getElementById("t8Mios").textContent=(igual?"⚖️ Juegas los fijos del Juez: ":"✋ Fijos elegidos por mí: ")+sel.slice().sort(function(a,b){return a-b}).map(function(i){return (i+1)+" "+MN[i][0]+" – "+MN[i][1]+" ("+rep[i].map(function(k){return S[k]}).join("")+")"}).join(" y ");
   document.getElementById("t8P").textContent="Probabilidad conjunta de las 66 columnas: "+(r.ps*100).toFixed(3).replace(".",",")+" % (sin garantías). Al terminar la jornada se apunta la mejor columna.";
   document.getElementById("t8Cols").innerHTML=cols.map(function(c,n){return (n+1<10?" ":"")+(n+1)+". "+c}).join("<br>");
+  document.querySelectorAll("#t8Tab select[data-s]").forEach(function(se){se.addEventListener("change",function(){mis[+se.dataset.s]=se.value;try{localStorage.setItem(K2,JSON.stringify(mis))}catch(e){}pinta()})});
   document.querySelectorAll("#t8Tab input[data-f]").forEach(function(cb){cb.addEventListener("change",function(){var i=+cb.dataset.f;
     if(cb.checked){if(sel.indexOf(i)<0){sel.push(i);if(sel.length>2)sel.shift()}}else{if(sel.length<=2&&sel.indexOf(i)>=0){cb.checked=true;return}}
     try{localStorage.setItem(K,JSON.stringify(sel))}catch(e){}pinta()})});
 }
-document.getElementById("t8Juez").addEventListener("click",function(){sel=JF.slice();try{localStorage.setItem(K,JSON.stringify(sel))}catch(e){}pinta()});
+document.getElementById("t8Juez").addEventListener("click",function(){sel=JF.slice();mis={};try{localStorage.removeItem(K2)}catch(e){}try{localStorage.setItem(K,JSON.stringify(sel))}catch(e){}pinta()});
 document.getElementById("t8Txt").addEventListener("click",function(){var T=cols.map(function(c){return c+"1"}).join("\n")+"\n";try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([T],{type:"text/plain"}));a.download="Torreon_J27_8T4D_66col.txt";a.click()}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(T)}catch(e){}document.getElementById("t8Out").textContent="✅ TXT descargado (y copiado)."});
 try{pinta()}catch(e){}
 })();</script>
