@@ -1754,6 +1754,11 @@ function renderAll(refill=true){
   const combos=Math.pow(2,D)*Math.pow(3,T);
   $("combos").textContent=combos.toLocaleString("es-ES");
   $("price").textContent=(combos*PRICE).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+  try{var r125=$("r125");if(!r125){r125=document.createElement("span");r125.id="r125";r125.className="num";r125.style.cssText="display:block;margin-top:4px;font-size:14px;font-weight:800;color:#FFD400";$("price").closest(".apIm").after(r125)}
+    var t125=(T===4&&D===4)?"Al 12,5: <b>52 apuestas · 39,00 €</b> (4T+4D sin fantasma) · 102 · 76,50 € con seguro de 1 fantasma"
+      :(T===3&&D===4)?"Al 12,5: <b>49 apuestas · 36,75 €</b> (3T+4D seguro de 1 fantasma + fijos protegidos)"
+      :(T===3&&D===5)?"Al 12,5: 3T+5D seguro de 1 fantasma (en Reducidas)":"";
+    r125.innerHTML=t125;r125.style.display=t125?"block":"none"}catch(e){}
   const w=$("tkwarn"); const msgs=[];
   if(empty)msgs.push(empty+" partido(s) sin datos: el boleto no está completo.");
   state.matches.forEach((m,i)=>{const sg=signs[i];if(!sg||!m.prot)return;
@@ -3907,21 +3912,23 @@ function e8calc5F2D1T(FIN,F){
 function e8sig(v){var m=/^(\d+)-(\d+)$/.exec(v||"");if(!m)return null;var a=+m[1],b=+m[2];return a>b?"1":a===b?"X":"2"}
 function e8res(i){var R=window.TORREON_RES||{},L=window.TORREON_LIVE||{};if(R[i])return {s:e8sig(R[i]),sc:R[i],live:false};if(L[i]&&L[i].sc)return {s:e8sig(L[i].sc),sc:L[i].sc,live:true,min:L[i].min};return null}
 window.e8res=e8res;
-var E8K="torreon-j29-e8man",E8MAN={};try{E8MAN=JSON.parse(localStorage.getItem(E8K)||"{}")||{}}catch(e){}
-function e8calc(){var F=Object.assign({},window.FORZADOS(),E8MAN),r=e8calc5F2D1T(FIN,F),forced=r.usados;
-  var dob=r.sel.filter(function(i){return r.sg[i].length===2}),tri=r.sel.filter(function(i){return r.sg[i].length===3});
-  return {sg:r.sg,sel:r.sel,dob:dob,tri:tri,fij:r.sel.filter(function(i){return r.sg[i].length===1}),p:r.p,forced:forced,top:r.top,
-    txt:"Elige 8 del Juez: 5 fijos + 2 dobles + 1 triple con la mayor probabilidad conjunta. Fuera solo la casilla más clara ("+(r.top+1)+")"+(forced.length?" · con tus signos a mano en "+forced.map(function(i){return i+1}).join(", "):"")+"."+(r.fuera.length?" ⚠️ Tus signos a mano en "+r.fuera.map(function(i){return i+1}).join(", ")+" no caben en 5 fijos + 2 dobles + 1 triple: esas casillas se quedan fuera del Elige 8 y van de fijo con el favorito.":""),
-    coste:"Quiniela al directo: "+r.apuestas+" apuestas × 0,75 € = "+String((r.apuestas*0.75).toFixed(2)).replace(".",",")+" €. Elige 8: "+r.apuestas+" × 0,50 € = "+String((r.apuestas*0.5).toFixed(2)).replace(".",",")+" €. Total "+String(r.eur.toFixed(2)).replace(".",",")+" €."}}
+var E8K="torreon-j29-e8man2",E8MAN={};try{E8MAN=JSON.parse(localStorage.getItem(E8K)||"{}")||{}}catch(e){}
+function e8calc(){var r=e8calc5F2D1T(FIN,{}),sg=r.sg.slice(),forced=[],auto=r.sg.slice();
+  Object.keys(E8MAN).forEach(function(k){var i=+k,v=E8MAN[k];if(r.sel.indexOf(i)>=0&&v&&v.length===auto[i].length&&v!==auto[i]){sg[i]=v;forced.push(i)}});
+  var p=1;r.sel.forEach(function(i){var t=0;sg[i].split("").forEach(function(c){t+=FIN[i][S.indexOf(c)]});p*=Math.min(100,t)/100});
+  var dob=r.sel.filter(function(i){return sg[i].length===2}),tri=r.sel.filter(function(i){return sg[i].length===3});
+  return {sg:sg,auto:auto,sel:r.sel,dob:dob,tri:tri,fij:r.sel.filter(function(i){return sg[i].length===1}),p:Math.round(p*1000)/10,forced:forced,top:r.top,
+    txt:"Elige 8 del Juez: 5 fijos + 2 dobles + 1 triple con la mayor probabilidad conjunta (las 8 casillas las elige siempre el Juez). Fuera solo la casilla más clara ("+(r.top+1)+")"+(forced.length?" · con tu signo a mano en "+forced.map(function(i){return i+1}).join(", "):"")+".",
+    coste:"Quiniela al directo: 12 apuestas × 0,75 € = 9,00 €. Elige 8: 12 × 0,50 € = 6,00 €. Total 15,00 €."}}
 function e8render(){var host=document.getElementById("e8");if(!host)return;var E=e8calc();if(window.E8_SET)window.E8_SET(E);
   var tr="",nAc=0,nFa=0,nLive=0;for(var i=0;i<14;i++){var on=E.sel.indexOf(i)>=0,seg=0;E.sg[i].split("").forEach(function(c){seg+=FIN[i][S.indexOf(c)]});
     var rr=e8res(i),ac="";if(on&&rr&&rr.s){var ok=E.sg[i].indexOf(rr.s)>=0;if(ok)nAc++;else nFa++;if(rr.live)nLive++;ac=" <span style='font-weight:800;color:"+(ok?"#4CAF50":"#E5534B")+"'>"+(ok?"✔":"✘")+" "+rr.sc+(rr.live?" ●":"")+"</span>"}
-    var opts=["auto","1","X","2","1X","X2","12","1X2"],cur=E8MAN[i]||"auto";
-    var selH="<select data-e8="+i+" style='font:inherit;font-weight:800;padding:2px 3px;border-radius:8px'>"+opts.map(function(o){return "<option value='"+o+"'"+(o===cur?" selected":"")+">"+(o==="auto"?"auto":o)+"</option>"}).join("")+"</select>";
+    var L=E.auto[i].length,opts=L===1?["1","X","2"]:L===2?["1X","X2","12"]:["1X2"];
+    var selH=(!on||L===3)?"<b>"+E.sg[i]+"</b>":"<select data-e8="+i+" style='font:inherit;font-weight:800;padding:2px 3px;border-radius:8px'>"+opts.map(function(o){return "<option value='"+o+"'"+(o===E.sg[i]?" selected":"")+">"+o+(o===E.auto[i]?" · Juez":"")+"</option>"}).join("")+"</select>";
     tr+="<tr style='"+(on?"background:rgba(255,212,0,.15)":"")+"'><td>"+(i+1)+"</td><td>"+M[i][0]+" – "+M[i][1]+"</td><td>"+selH+(E.forced.indexOf(i)>=0?" ✋":"")+"</td><td>"+Math.min(100,seg)+" %</td><td>"+(on?(E.sg[i].length===3?"★ triple":E.sg[i].length>1?"★ doble":"★ fijo"):(i===E.top?"fuera (la más clara)":""))+ac+"</td></tr>"}
-  var sub=host.querySelector("p.sub");if(sub)sub.textContent=E.txt+" Las 8 elegidas van con ★ (✋ = signo a mano). Puedes cambiar el signo de cualquier casilla en el desplegable (solo cambia el Elige 8, no tu boleto).";
+  var sub=host.querySelector("p.sub");if(sub)sub.textContent=E.txt+" Las 8 elegidas van con ★ (✋ = signo a mano). En las 8 casillas puedes cambiar el signo en el desplegable: un fijo por otro fijo y un doble por otro doble, así sigue siendo 5F+2D+1T y 15 €. Solo cambia el Elige 8, no tu boleto.";
   var tb=host.querySelector("table.codT");if(tb)tb.innerHTML="<tr><th>#</th><th>Partido</th><th>Signo</th><th>Seguridad</th><th>Elige 8</th></tr>"+tr;
-  host.querySelectorAll("select[data-e8]").forEach(function(se){se.addEventListener("change",function(){var i=+se.dataset.e8;if(se.value==="auto")delete E8MAN[i];else E8MAN[i]=se.value;try{localStorage.setItem(E8K,JSON.stringify(E8MAN))}catch(e){}e8render()})});
+  host.querySelectorAll("select[data-e8]").forEach(function(se){se.addEventListener("change",function(){var i=+se.dataset.e8;if(se.value===e8calc().auto[i])delete E8MAN[i];else E8MAN[i]=se.value;try{localStorage.setItem(E8K,JSON.stringify(E8MAN))}catch(e){}e8render()})});
   var ns=host.querySelectorAll("p.note");if(ns[0])ns[0].innerHTML=((nAc+nFa)?"<span style='display:block;margin-bottom:4px;font-size:15px;font-weight:800;color:"+(nFa?"#E5534B":"#4CAF50")+"'>"+(nFa?"✘ Elige 8 fallado":"✔ Vas acertando")+": "+nAc+" de "+(nAc+nFa)+" jugados"+(nLive?" ("+nLive+" en directo)":"")+" · quedan "+(8-nAc-nFa)+"</span>":"")+"<b>Probabilidad de acertar las 8: "+fp(E.p)+" %</b>. "+E.coste+(Object.keys(E8MAN).length?" <button type='button' id='e8Auto' class='ghost' style='padding:2px 8px'>♻️ Quitar mis signos</button>":"");
   var ea=document.getElementById("e8Auto");if(ea)ea.addEventListener("click",function(){E8MAN={};try{localStorage.removeItem(E8K)}catch(e){}e8render()});if(ns[1]){var fu=[];for(var i=0;i<14;i++)if(E.sel.indexOf(i)<0)fu.push(i+1);ns[1].textContent="Fuera de Elige 8: "+fu.join(", ")+". El Pleno al 15 del Juez: 2-1."}}
 /* ---- Super10 libre ---- */
