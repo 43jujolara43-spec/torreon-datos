@@ -1317,6 +1317,7 @@ function juezFit(T,D){
     if(d<D){const c=L().filter(i=>sg[i].length===1).sort((a,b)=>Math.max(...F[a])-Math.max(...F[b]))[0];if(c==null)break;sg[c]=top2(c);continue}
     break}
   /* Seguro de la X: 1 X por cada 4 dobles, contando los de a mano */
+  const JURI=[...document.querySelectorAll("#jurPop .jurB")].map(b=>+b.dataset.i);if(M.every(i=>JURI.includes(i)))return sg;
   const dob=[...Array(14).keys()].filter(i=>cur(i).length===2),minX=Math.floor(dob.length/4+0.5);let cx=dob.filter(i=>cur(i).includes("X")).length;
   if(cx<minX)L().filter(i=>sg[i]==="12").sort((a,b)=>(F[a][F[a][0]>=F[a][2]?2:0]-F[a][1])-(F[b][F[b][0]>=F[b][2]?2:0]-F[b][1])).forEach(i=>{if(cx<minX){sg[i]=F[i][0]>=F[i][2]?"1X":"X2";cx++}});
   return sg}
@@ -3852,7 +3853,7 @@ setTimeout(marca,1500);document.addEventListener("toggle",function(){setTimeout(
 var LEGS=[],COD={"1": [2.7, 3.35, 2.6], "2": [1.62, 4.2, 4.8], "3": [22.0, 9.5, 1.1], "4": [1.35, 5.25, 7.5], "5": [1.3, 5.25, 9.0], "6": [3.2, 3.3, 2.15], "7": [1.53, 4.1, 5.75], "8": [2.65, 3.25, 2.55], "9": [2.7, 3.5, 2.35], "10": [1.62, 3.5, 5.75], "15": [1.12, 7.5, 18.0]},E0={"sg": ["1X2", "1", "2", "1", "12", "12", "1", "2", "2", "1", "2", "2", "2", "1"], "sel": [0, 2, 4, 5, 6, 8, 11, 12], "dob": [4, 5], "tri": 0, "fij": [2, 6, 8, 11, 12], "top": 10, "p": 5.5, "txt": "Elige 8 del Juez: 5 fijos + 2 dobles + 1 triple con la mayor probabilidad conjunta. Fuera solo la casilla más clara (11, 86 %). Triple: 1. Dobles: 5 12, 6 12. Las 8 elegidas van con ★.", "coste": "12 apuestas × (0,75 € quiniela + 0,50 € Elige 8) = 15 €."},FIN=[[32, 26, 42], [48, 26, 26], [12, 14, 74], [44, 28, 28], [47, 24, 30], [28, 24, 48], [59, 23, 18], [35, 25, 40], [23, 22, 55], [43, 24, 33], [6, 9, 86], [10, 12, 78], [25, 24, 50], [38, 28, 34]],M=[["Levante", "Alavés"], ["Villarreal", "Rayo"], ["Málaga", "Barcelona"], ["Betis", "Racing S."], ["At. Madrid", "Valencia"], ["Deportivo", "Athletic"], ["R. Sociedad", "Getafe"], ["Granada", "Girona"], ["Córdoba", "Castellón"], ["Mallorca", "Burgos"], ["Valencia (F)", "Barcelona (F)"], ["Alavés (F)", "R. Madrid (F)"], ["R. Sociedad (F)", "At. Madrid (F)"], ["Espanyol (F)", "Sevilla (F)"]],S="1X2".split("");
 function sigs(){try{var b=window.TA_BOL?window.TA_BOL():null;return b&&b.signs&&b.signs.length>=14?b.signs.slice(0,14):null}catch(e){return null}}
 function auto(){var d=window.JUEZ_D;return d?d[2]:null}
-window.FORZADOS=function(){var s=sigs(),a=auto(),f={};if(!s||!a)return f;for(var i=0;i<14;i++)if(s[i]&&a[i]&&s[i]!==a[i])f[i]=s[i];return f};
+window.FORZADOS=function(){var st=window.TORREON_STATE,f={};if(!st||!st.matches)return f;st.matches.forEach(function(m,i){if(i<14&&m&&m.manual)f[i]=m.manual});return f};
 function fp(x){return String(Math.round(x*10)/10).replace(".",",")}
 /* ---- Elige 8 ---- */
 /* Norma Elige 8 (Juanjo, 08/12/2026): 5 fijos + 2 dobles + 1 triple dentro de las 8.
