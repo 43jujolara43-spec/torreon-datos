@@ -1136,7 +1136,7 @@ async function initDb(){
     db=await claude.use("db"); const user=await claude.use("user");
     if(!db||!user)return;
     const id=await user.id(); if(!id)return;
-    docRef=db.doc("data/users/"+id+"/j29b"); grabRef=db.doc("data/users/"+id+"/j29-grabado-v2");
+    docRef=db.doc("data/users/"+id+"/j31b"); grabRef=db.doc("data/users/"+id+"/j29-grabado-v2");
     const snap=await docRef.get();
     let dbTq=false;if(snap.exists){const d=snap.data();if(d&&d.state){const ds=JSON.parse(d.state);dbTq=tieneToques(ds);if(merge(ds)===false)pushDb();renderAll();}}
     if(!dbTq&&!tieneToques(state)){let hecho=false;for(const od of OLD_DOCS){try{const os=await db.doc("data/users/"+id+"/"+od).get();if(os.exists){const dd=os.data();if(dd&&dd.state){const os2=JSON.parse(dd.state);if(tieneToques(os2)&&carryToques(os2)){hecho=true;break}}}}catch(e){}}
@@ -1375,10 +1375,10 @@ function sorpSigns(i){
 }
 /* 11/11/2026 (Juanjo): qué cambia en el boleto si se pone la sorpresa (para mantener los triples y dobles) y recomendación. */
 function sorpImpact(i,s){
-  const m=state.matches[i],old=m.manual,sx=[...seguroX],fl=[...fijosLevantados],base=(lastSigns||[]).slice();
+  const m=state.matches[i],old=m.manual,sx=[...seguroX],fl=[...fijosLevantados],base=(lastSigns||[]).slice(),jd0=window.JUEZ_D;/* 18/12 (J31): la prueba de la sorpresa no puede dejar su boleto en el Veredicto del Juez */
   let sg,res;
   try{m.manual=s;res=state.matches.map(compute);sg=assign(res)}
-  finally{m.manual=old;seguroX.clear();sx.forEach(x=>seguroX.add(x));fijosLevantados.clear();fl.forEach(x=>fijosLevantados.add(x))}
+  finally{m.manual=old;window.JUEZ_D=jd0;seguroX.clear();sx.forEach(x=>seguroX.add(x));fijosLevantados.clear();fl.forEach(x=>fijosLevantados.add(x))}
   const real=state.matches.map(compute);
   const cov=(sig,p)=>p?[0,1,2].filter(k=>sig.indexOf(SIGNS[k])>=0).reduce((a,k)=>a+p[k],0):0;
   const ch=[];let delta=0;
@@ -3361,9 +3361,9 @@ pubLee();setInterval(pubLee,180000);document.addEventListener("visibilitychange"
     ga.insertAdjacentElement("afterend",btn); btn.insertAdjacentElement("afterend",st);
     function setSt(t,cls){st.textContent=t;st.className=cls||"";
       if(t&&/actualizad|al d\u00eda|\d\s*-\s*\d/i.test(t)&&!/no se ha podido|no est\u00e1 disponible|no disponible|conect|permiso|Conectores|error/i.test(t))btn.classList.remove("pendiente");}
-    var DBPATH="resultados/j29";
+    var DBPATH="resultados/j31";
     /* 28/10/2026 (decidido por Juanjo: «olvidarme de Firecrawl»): los resultados ya NO se buscan desde la página.
-       Claude los carga en la base de datos del artefacto (resultados/j29) con tareas programadas durante los partidos
+       Claude los carga en la base de datos del artefacto (resultados/j31) con tareas programadas durante los partidos
        (finales y marcador en juego) y la página los recibe sola, en directo, al cambiar el documento.
        Documento: {scores:{"0":"1-2",...,"p":"2-1"}, live:{"3":{"sc":"1-0","min":"38'"}}, updatedAt, fuente} */
     var dbRef=null, ultimo=0;
